@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "asset_name": "SM_HeroGate",
+  "source": "ue5.imported",
+  "platform": "mobile",
+  "generated_at": "2026-08-01T12:00:00+00:00",
+  "passed": false,
+  "summary": {
+    "error": 1,
+    "warning": 2,
+    "info": 0,
+    "total": 3
+  },
+  "issues": [
+    {
+      "rule_id": "mesh.triangles.exceeded",
+      "severity": "error",
+      "category": "mesh",
+      "message": "SM_HeroGate exceeds the mobile triangle budget.",
+      "current_value": 75000,
+      "expected_value": 20000,
+      "fix_level": "manual",
+      "source": "ue5.imported"
+    },
+    {
+      "rule_id": "mesh.material_slots.exceeded",
+      "severity": "warning",
+      "category": "material",
+      "message": "SM_HeroGate uses more material slots than the mobile guideline.",
+      "current_value": 8,
+      "expected_value": 4,
+      "fix_level": "assisted",
+      "source": "ue5.imported"
+    },
+    {
+      "rule_id": "texture.size.exceeded",
+      "severity": "warning",
+      "category": "texture",
+      "message": "T_HeroGate_BC exceeds the mobile texture size guideline.",
+      "current_value": [8192, 8192],
+      "expected_value": 2048,
+      "fix_level": "assisted",
+      "source": "ue5.imported"
+    }
+  ],
+  "metadata": {
+    "asset_name": "SM_HeroGate"
+  }
+}

@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.tmp-*/
+.pytest_cache/
+.mypy_cache/
+
+# Local environments and secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# DCC / Unreal generated files
+*.blend1
+*.blend2
+Saved/
+Intermediate/
+DerivedDataCache/
+Build/
+
+# Local reports and exports
+local_reports/
+local_exports/
+agent-operation-safety/audit/*.jsonl
+*.fbx
+*.obj
+*.glb
+*.gltf
+
+# Local conversation notes are not repository content
+DccTool/Claude cli对话.md
+
+# Internal project context is kept local, not published in a public repository
+AGENTS.md
+MEMORY.md
+PRD.md
+Tech-Spec.md
+
+# Agent 配置只在本地生效，不进仓库
+CLAUDE.md
+.claude/
+
+# Generated binary packages are kept local; publish source instead
+DccTool/*.zip
+dist/
+blender_addon/*.zip

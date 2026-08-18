@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "read_roots": [
+    "."
+  ],
+  "asset_read_roots": [
+    "examples",
+    "tests/test_assets"
+  ],
+  "write_roots": [],
+  "delete_roots": [],
+  "audit_root": "agent-operation-safety/audit",
+  "audit_log": "agent-operation-safety/audit/events.jsonl",
+  "compile_failure_limit": 3
+}

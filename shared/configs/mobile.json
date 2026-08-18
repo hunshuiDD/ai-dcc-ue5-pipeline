@@ -1,0 +1,16 @@
+{
+  "platform": "mobile",
+  "static_mesh": {
+    "max_material_slots": 4,
+    "max_triangles": 20000,
+    "max_texture_size": 2048
+  },
+  "skeletal_mesh": {
+    "max_material_slots": 4,
+    "max_bones": 128,
+    "max_morph_targets": 32
+  },
+  "texture": {
+    "max_size": 2048
+  }
+}

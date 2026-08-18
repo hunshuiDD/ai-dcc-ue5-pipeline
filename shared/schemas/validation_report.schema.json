@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/dcctool-ai/validation_report.schema.json",
+  "title": "DCC to UE5 Validation Report",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "asset_name",
+    "source",
+    "platform",
+    "passed",
+    "summary",
+    "issues"
+  ],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "asset_name": {"type": "string"},
+    "source": {"type": "string"},
+    "platform": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "passed": {"type": "boolean"},
+    "summary": {
+      "type": "object",
+      "required": ["error", "warning", "info", "total"],
+      "properties": {
+        "error": {"type": "integer", "minimum": 0},
+        "warning": {"type": "integer", "minimum": 0},
+        "info": {"type": "integer", "minimum": 0},
+        "total": {"type": "integer", "minimum": 0}
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "rule_id",
+          "severity",
+          "category",
+          "message",
+          "fix_level"
+        ],
+        "properties": {
+          "rule_id": {"type": "string"},
+          "severity": {"enum": ["error", "warning", "info"]},
+          "category": {"type": "string"},
+          "message": {"type": "string"},
+          "current_value": {},
+          "expected_value": {},
+          "fix_level": {"enum": ["auto_safe", "assisted", "manual"]},
+          "source": {"type": "string"}
+        }
+      }
+    },
+    "metadata": {"type": "object"}
+  }
+}

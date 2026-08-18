@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/dcctool-ai/asset_metadata.schema.json",
+  "title": "DCC Asset Metadata",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "asset_name",
+    "asset_type",
+    "source_file",
+    "export_file",
+    "objects",
+    "validation"
+  ],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "asset_name": {"type": "string"},
+    "asset_type": {"type": "string"},
+    "source_file": {"type": "string"},
+    "export_file": {"type": "string"},
+    "export_time": {"type": "string"},
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "triangles", "material_slots"],
+        "properties": {
+          "name": {"type": "string"},
+          "type": {"type": "string"},
+          "triangles": {"type": "integer", "minimum": 0},
+          "material_slots": {"type": "integer", "minimum": 0},
+          "uv_layers": {"type": "integer", "minimum": 0},
+          "dimensions": {"type": "array", "items": {"type": "number"}}
+        }
+      }
+    },
+    "validation": {"type": "object"}
+  }
+}

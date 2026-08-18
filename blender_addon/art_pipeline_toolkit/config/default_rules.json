@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "naming": {
+    "required_prefixes": {
+      "static_mesh": "SM_",
+      "skeletal_mesh": "SK_",
+      "armature": "",
+      "material": "M_",
+      "texture": "T_"
+    }
+  },
+  "transform": {
+    "scale_tolerance": 0.001
+  },
+  "static_mesh": {
+    "max_triangles": 50000,
+    "max_material_slots": 6,
+    "min_uv_layers": 1
+  },
+  "skeletal_mesh": {
+    "max_bones": 256,
+    "max_morph_targets": 100,
+    "max_material_slots": 6,
+    "max_triangles": 50000,
+    "min_uv_layers": 1
+  },
+  "material": {
+    "max_material_slots": 6
+  }
+}

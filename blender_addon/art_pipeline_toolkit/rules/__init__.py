@@ -1,0 +1,1 @@
+"""Deterministic Blender asset rules."""

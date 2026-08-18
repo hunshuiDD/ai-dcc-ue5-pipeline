@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "asset_name": "SM_Crate",
+  "source": "ue5.imported",
+  "platform": "desktop",
+  "generated_at": "2026-08-01T12:00:00+00:00",
+  "passed": true,
+  "summary": {
+    "error": 0,
+    "warning": 0,
+    "info": 0,
+    "total": 0
+  },
+  "issues": [],
+  "metadata": {
+    "asset_name": "SM_Crate",
+    "source_file": "blender/SM_Crate.blend"
+  }
+}

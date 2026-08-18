@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "asset_name": "SM_HeroGate",
+  "asset_type": "static_mesh",
+  "source_file": "blender/SM_HeroGate.blend",
+  "export_file": "exports/SM_HeroGate.fbx",
+  "export_time": "2026-08-01T12:00:00+00:00",
+  "objects": [
+    {
+      "name": "SM_HeroGate",
+      "type": "MESH",
+      "triangles": 75000,
+      "material_slots": 8,
+      "uv_layers": 1,
+      "dimensions": [4.0, 2.0, 5.0]
+    }
+  ],
+  "textures": [
+    {
+      "name": "T_HeroGate_BC",
+      "width": 8192,
+      "height": 8192,
+      "role": "color"
+    }
+  ],
+  "validation": {
+    "passed": false,
+    "issues": [
+      "Triangle and texture budgets require review"
+    ]
+  }
+}

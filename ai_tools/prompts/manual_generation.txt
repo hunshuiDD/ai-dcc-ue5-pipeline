@@ -1,0 +1,6 @@
+根据结构化 validation report 生成项目交接手册。
+
+手册只能总结报告中已经存在的事实，并单独列出 Blender/UE5 人工验收事项。不要自动修改资产、调用宿主 API、连接云端服务或把 AI 推测写成验收结论。
+
+REPORT_JSON:
+{{REPORT_JSON}}

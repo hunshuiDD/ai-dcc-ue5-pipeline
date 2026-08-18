@@ -1,0 +1,64 @@
+{
+  "naming": {
+    "mesh_prefix": "SM_",
+    "skinned_mesh_prefix": "SK_",
+    "armature_prefix": "RIG_",
+    "bone_prefix": "",
+    "illegal_chars": " #@!$%^&*()+=[]{};:'\"<>?/\\|",
+    "regex": "^[A-Za-z0-9_]+$",
+    "check_duplicate": true
+  },
+  "skeleton": {
+    "require_root": true,
+    "single_root": true,
+    "require_frozen_transform": true,
+    "scale_tolerance": 0.001
+  },
+  "texture": {
+    "check_missing": true,
+    "require_inside_project": false,
+    "require_asset_name_in_filename": false,
+    "check_power_of_two": true
+  },
+  "levels": {
+    "selection.empty": "error",
+    "naming.prefix": "warning",
+    "naming.illegal_char": "error",
+    "naming.regex": "warning",
+    "naming.duplicate": "error",
+    "skeleton.no_root": "error",
+    "skeleton.multiple_roots": "warning",
+    "skeleton.bone_prefix": "warning",
+    "skeleton.unfrozen_transform": "warning",
+    "skeleton.non_unit_scale": "error",
+    "texture.missing": "error",
+    "texture.outside_project": "warning",
+    "texture.asset_name": "warning",
+    "texture.non_power_of_two": "warning"
+  },
+  "output": {
+    "root": "",
+    "dir_template": "{asset_name}/{format}",
+    "log_subdir": "_logs",
+    "filename_template": "{object_name}"
+  },
+  "export_presets": {
+    "fbx": {
+      "selected_only": true,
+      "smoothing_groups": true,
+      "tangents": true,
+      "embed_textures": false,
+      "up_axis": "Y"
+    },
+    "obj": {
+      "selected_only": true
+    },
+    "gltf": {
+      "selected_only": true,
+      "binary": true
+    },
+    "usd": {
+      "selected_only": true
+    }
+  }
+}

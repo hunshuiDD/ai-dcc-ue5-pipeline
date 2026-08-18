@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "asset_name": "SM_Crate",
+  "asset_type": "static_mesh",
+  "source_file": "blender/SM_Crate.blend",
+  "export_file": "exports/SM_Crate.fbx",
+  "export_time": "2026-08-01T12:00:00+00:00",
+  "objects": [
+    {
+      "name": "SM_Crate",
+      "type": "MESH",
+      "triangles": 12000,
+      "material_slots": 2,
+      "uv_layers": 2,
+      "dimensions": [1.0, 1.0, 1.0]
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "issues": []
+  }
+}
