@@ -92,7 +92,7 @@ Blender 用户需要安装第二个插件。
 |---|---|---|---|
 | DCC 适配 | `blender_addon/art_pipeline_toolkit/`、`DccTool/dcc_export_tool/` | Blender 单插件入口；Max/Maya 适配器和可复用后端 | 真实 DCC UI、FBX 内容和导出器行为需要宿主验收 |
 | Shared 契约 | `shared/` | 维护 metadata/report 字段、边界校验、JSON 读写和平台阈值 | 不依赖 `bpy` 或 `unreal` |
-| UE5 入口 | `ue5/Python/`、`ue5/Config/` | `editor_bridge.py` 统一面板调用；发现 FBX/metadata 对、导入任务、确定性扫描、报告显示和修复计划 | 真实资产属性、导入结果和写入行为需要 UE5 人工确认 |
+| UE5 入口 | `ue5/Python/`、`ue5/Config/` | `editor_bridge.py` 封装面板调用。用户主动导入就绪的 FBX/metadata 对，并可查看报告和修复计划 | 真实资产属性、导入结果和写入行为需要 UE5 人工确认 |
 | AI 辅助 | `ai_tools/` | 把已有 report 整理成中文解释、手册和后续动作；可选调用 DeepSeek-V4-Flash 生成只读文本 | 只发送字段白名单摘要；不调用宿主写接口、不修改资产、不伪造运行时证据 |
 | 验证与示例 | `tests/`、`examples/` | 提供无宿主回归测试和 valid/invalid 样例 | 离线通过不等于宿主验收通过 |
 
@@ -118,6 +118,9 @@ Blender 用户需要安装第二个插件。
 宿主中明确执行 Export 时，才会产生真实 FBX/OBJ/glTF/USD 文件。
 
 ### 3.2 UE5 validation report
+
+`build_import_report()` 基于导出的 metadata 执行确定性校验。宿主侧的
+`scan_imported_assets()` 返回资产加载状态，并将结果标记为需要人工检查。
 
 `validation_report.json` 由 `shared.contracts` 构造并由 `shared.schemas` 描述，主要包含：
 
@@ -190,6 +193,6 @@ docs/                                # 架构、手册、规则和人工验收
 - `ue5/Content/EditorUtilities/*.uasset` 是明确标注的文本占位，不是可以直接加载的 UE5 二进制资产；
 - 离线测试不模拟 `bpy`、`unreal`、FBX 二进制、材质编译、视觉结果或运行时性能；
 - 修复函数默认拒绝静默写入，真实资产修改必须由人工批准并在宿主环境执行；
-- AI 层当前不连接云端模型服务，生成结果是基于报告字段的确定性文本。
+- 离线解释和手册按报告字段生成确定性文本。可选的 DeepSeek-V4-Flash 解释由用户主动触发，需要网络，只发送字段白名单内的报告摘要并返回只读文本。
 
 相关文档：[中文用户手册](user_manual.zh-CN.md) / [English user manual](user_manual.md) · [总体人工验收清单](MANUAL_ACCEPTANCE_OVERALL.md)

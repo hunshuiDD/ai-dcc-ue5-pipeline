@@ -17,6 +17,9 @@ DCC 资产预检
 
 项目的事实来源是确定性的规则和结构化报告。AI 只解释已有证据，不直接修改资产。
 
+此公开快照包含 Blender 插件与 UE5 Editor Utility Widget 的 Python 工作流。
+两端 Python 验证器实现的确定性检查见[规则参考](docs/rule_reference.md)。
+
 ## 仓库结构
 
 ```text
@@ -87,13 +90,13 @@ python -B -m dcc_export_tool.tests.test_offline
 
 - 统一的 metadata/report 契约、JSON Schema 和 desktop/mobile 规则配置；
 - 单一 Blender 插件中的初步 `Validate`、独立 `Export Documents` 文档导出、只导出物体的 `Export Objects Only` 和真实资产 `Export`；
-- Blender metadata bundle、规则、校验、导出桥接和 UI 包结构；
-- UE5 导入文件对发现、确定性扫描、JSON/CSV 报告和修复计划；
+- Blender metadata bundle、规则、校验、导出桥接和可生成自包含安装 ZIP 的打包脚本；
+- UE5 Python 导入文件对发现、基于导出 metadata 的确定性校验、JSON/CSV 报告和修复计划；
 - 确定性报告解释和手册生成，以及可选的、只读 DeepSeek-V4-Flash Responses API 报告解释；
 - valid/invalid 示例与离线回归测试。
-- Agent 工具层安全框架：项目内读取白名单、由安全层内部写入审计日志、删除/Shell/网络默认拒绝、编译失败熔断和重复操作拒绝。
+- 独立的 Agent 工具层安全框架。默认允许白名单内的项目读取，拒绝普通 Agent 写入、删除、Shell 和网络操作，由安全层内部写入审计日志。框架也提供编译失败熔断和重复操作拒绝。
 
-### 已由维护者人工确认的宿主验证（2026-08-09）
+### 已由维护者人工确认的 Blender 与 UE5 Python 工作流（2026-08-09）
 
 - 已在目标 Blender 中完成验证：预检、文档导出、只导出物体、FBX 导出和只读 `AI Explain`；
 - 已在目标 UE5 中完成验证：Editor Utility Widget 的发现、导入、报告显示、资产扫描和只读修复计划；

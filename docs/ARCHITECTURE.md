@@ -27,6 +27,9 @@ validation_report.json / CSV
 - Rules are deterministic and produce evidence; AI only explains existing evidence.
 - The optional DeepSeek-V4-Flash client sends only an allowlisted report summary after a user-triggered call; it returns text in memory and cannot write assets or reports.
 - Texture and material changes are represented as plans first. Applying them requires human approval in UE5.
+- The UE5 Python workflow imports ready FBX/metadata pairs through an explicit
+  widget action. `build_import_report()` validates metadata. The host call
+  `scan_imported_assets()` reports asset load status and flags manual review.
 - The `.uasset` files under `ue5/Content/EditorUtilities/` are placeholders until created by the target UE5 Editor.
 
 ## Agent operation safety boundary

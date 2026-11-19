@@ -17,6 +17,10 @@ DCC asset validation
 
 The deterministic rule layer is the source of truth. The AI layer explains an existing report and never modifies assets.
 
+This public snapshot includes the Blender add-on and the UE5 Python workflow for
+Editor Utility Widgets. See the [rule reference](docs/rule_reference.md) for
+the deterministic checks implemented in the two Python validators.
+
 ## Repository layout
 
 ```text
@@ -103,13 +107,17 @@ python -B -m dcc_export_tool.tests.test_offline
   `Export Documents` writes detailed reports, `Export Objects Only` writes only
   selected format files, and `Export` handles host export plus selected documents;
 - desktop/mobile rule configurations;
-- Blender-side metadata bundle and public addon package scaffold;
-- UE5 import discovery, deterministic scans, CSV bridge and repair/material plans;
+- Blender-side metadata bundles and a build script for a self-contained Blender add-on ZIP;
+- UE5 Python import discovery, deterministic validation of exported metadata,
+  CSV reporting and repair/material plans;
 - deterministic AI report explanation/manual generation and an optional read-only DeepSeek-V4-Flash Responses API explanation;
 - valid/invalid examples and offline regression tests.
-- a tool-layer Agent safety boundary with path allowlists, audit logging, default-deny deletion/Shell/network policies, compile-failure circuit breaking and duplicate-operation rejection;
+- a standalone Agent tool-layer guard that allows allowlisted project reads
+  and denies ordinary Agent writes, deletion, shell commands and network access
+  by default. It also provides audit logging, a compile-failure circuit breaker
+  and duplicate-operation checks.
 
-### User-confirmed host validation (2026-08-09)
+### User-confirmed Blender and UE5 Python workflow validation (2026-08-09)
 
 - Blender validation, document export, objects-only export, FBX export and read-only
   `AI Explain` were exercised in the target Blender host;
