@@ -1,0 +1,45 @@
+{
+  "schema": "art_pipeline.ue_rule.v1",
+  "rule_id": "Budget_Desktop_Texture",
+  "display_name": "Desktop texture budget",
+  "groups": [
+    "platform_desktop"
+  ],
+  "asset_class": "/Script/Engine.Texture2D",
+  "include_paths": [],
+  "exclude_paths": [],
+  "name_patterns": [],
+  "policy": "Observe",
+  "tags": [
+    "budget",
+    "desktop"
+  ],
+  "enabled": true,
+  "active": true,
+  "severity": "error",
+  "composite": false,
+  "checks": [
+    {
+      "check_id": "max_side",
+      "enabled": true,
+      "capability": "Texture.SourceDimensions",
+      "target": "max_side",
+      "compare": {
+        "op": "le",
+        "value": 4096
+      },
+      "severity": "warning",
+      "fix_policy": "manual",
+      "message": ""
+    }
+  ],
+  "waivers": [],
+  "provenance": {
+    "source": "migrated",
+    "from": "plugin/ArtPipelineTools/Config/ue_rules.json",
+    "pointers": [
+      "/platforms/desktop/texture/max_size",
+      "/platforms/desktop/static_mesh/max_texture_size"
+    ]
+  }
+}

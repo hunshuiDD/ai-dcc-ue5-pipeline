@@ -1,0 +1,58 @@
+{
+  "schema": "art_pipeline.ue_rule.v1",
+  "rule_id": "Budget_Mobile_StaticMesh",
+  "display_name": "Mobile static mesh budget",
+  "groups": [
+    "platform_mobile"
+  ],
+  "asset_class": "/Script/Engine.StaticMesh",
+  "include_paths": [],
+  "exclude_paths": [],
+  "name_patterns": [],
+  "policy": "Observe",
+  "tags": [
+    "budget",
+    "mobile"
+  ],
+  "enabled": true,
+  "active": true,
+  "severity": "error",
+  "composite": false,
+  "checks": [
+    {
+      "check_id": "triangles",
+      "enabled": true,
+      "capability": "StaticMesh.Triangles",
+      "target": "LOD0",
+      "compare": {
+        "op": "le",
+        "value": 20000
+      },
+      "severity": null,
+      "fix_policy": "manual",
+      "message": ""
+    },
+    {
+      "check_id": "material_slots",
+      "enabled": true,
+      "capability": "StaticMesh.MaterialSlots",
+      "target": null,
+      "compare": {
+        "op": "le",
+        "value": 4
+      },
+      "severity": "warning",
+      "fix_policy": "manual",
+      "message": ""
+    }
+  ],
+  "waivers": [],
+  "provenance": {
+    "source": "migrated",
+    "from": "plugin/ArtPipelineTools/Config/ue_rules.json",
+    "pointers": [
+      "/platforms/mobile/static_mesh/max_triangles",
+      "/platforms/mobile/static_mesh/max_material_slots"
+    ]
+  }
+}

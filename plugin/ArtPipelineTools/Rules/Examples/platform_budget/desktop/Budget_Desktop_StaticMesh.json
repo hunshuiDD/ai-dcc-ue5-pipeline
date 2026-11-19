@@ -1,0 +1,58 @@
+{
+  "schema": "art_pipeline.ue_rule.v1",
+  "rule_id": "Budget_Desktop_StaticMesh",
+  "display_name": "Desktop static mesh budget",
+  "groups": [
+    "platform_desktop"
+  ],
+  "asset_class": "/Script/Engine.StaticMesh",
+  "include_paths": [],
+  "exclude_paths": [],
+  "name_patterns": [],
+  "policy": "Observe",
+  "tags": [
+    "budget",
+    "desktop"
+  ],
+  "enabled": true,
+  "active": true,
+  "severity": "error",
+  "composite": false,
+  "checks": [
+    {
+      "check_id": "triangles",
+      "enabled": true,
+      "capability": "StaticMesh.Triangles",
+      "target": "LOD0",
+      "compare": {
+        "op": "le",
+        "value": 50000
+      },
+      "severity": null,
+      "fix_policy": "manual",
+      "message": ""
+    },
+    {
+      "check_id": "material_slots",
+      "enabled": true,
+      "capability": "StaticMesh.MaterialSlots",
+      "target": null,
+      "compare": {
+        "op": "le",
+        "value": 6
+      },
+      "severity": "warning",
+      "fix_policy": "manual",
+      "message": ""
+    }
+  ],
+  "waivers": [],
+  "provenance": {
+    "source": "migrated",
+    "from": "plugin/ArtPipelineTools/Config/ue_rules.json",
+    "pointers": [
+      "/platforms/desktop/static_mesh/max_triangles",
+      "/platforms/desktop/static_mesh/max_material_slots"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "art_pipeline.ue_rule_set.v1",
+  "set_id": "platform_mobile",
+  "display_name": "Mobile budget",
+  "include_groups": [
+    "platform_mobile"
+  ],
+  "include_rules": [],
+  "exclude_rules": []
+}

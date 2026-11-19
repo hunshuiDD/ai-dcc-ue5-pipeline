@@ -1,0 +1,10 @@
+{
+  "schema": "art_pipeline.ue_rule_set.v1",
+  "set_id": "platform_desktop",
+  "display_name": "Desktop budget",
+  "include_groups": [
+    "platform_desktop"
+  ],
+  "include_rules": [],
+  "exclude_rules": []
+}

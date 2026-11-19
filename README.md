@@ -17,8 +17,9 @@ DCC asset validation
 
 The deterministic rule layer is the source of truth. The AI layer explains an existing report and never modifies assets.
 
-This public snapshot includes the Blender add-on and the UE5 Python workflow for
-Editor Utility Widgets. See the [rule reference](docs/rule_reference.md) for
+This public snapshot includes the Blender add-on, the UE5 Python workflow for
+Editor Utility Widgets, and the source of the UE 5.8 C++ editor plugin
+(`plugin/ArtPipelineTools/`). See the [rule reference](docs/rule_reference.md) for
 the deterministic checks implemented in the two Python validators.
 
 ## Repository layout
@@ -36,6 +37,8 @@ ai-dcc-ue5-pipeline/
 │  ├─ Content/EditorUtilities/  # UE5-created .uasset files replace placeholders
 │  ├─ Python/                   # import, scan, fix-plan, material and reports
 │  └─ Config/
+├─ plugin/
+│  └─ ArtPipelineTools/          # UE 5.8 C++ editor plugin: rule library, asset audit, import check, pipeline tab
 ├─ shared/
 │  ├─ schemas/
 │  └─ configs/
@@ -125,6 +128,19 @@ python -B -m dcc_export_tool.tests.test_offline
   read-only repair-plan flow were exercised in the target UE5 host;
 - report reading and the opt-in DeepSeek explanation flow were confirmed to remain
   read-only for reports and assets.
+
+### UE 5.8 C++ editor plugin (`plugin/ArtPipelineTools/`)
+
+- Copy the folder into `<Project>/Plugins/` and build the editor target; it targets UE 5.8.3.
+  `Demo/validate_host.ps1 -EngineRoot <engine> -Project <.uproject>` checks the installed copy,
+  builds, or runs the plugin automation tests.
+- Rule library and asset audit were exercised by the maintainer in the target editor.
+- The import check (pre/post-import hooks; a violating newly imported asset can be
+  deleted after a confirmation prompt) and the pipeline tab compile and pass automation
+  tests, but have not been manually accepted in the editor. Controlled import covers
+  static meshes only.
+- Evidence that the plugin loads from a project's `Plugins` folder still needs to be
+  recorded in the target project.
 
 ### Still asset-specific
 

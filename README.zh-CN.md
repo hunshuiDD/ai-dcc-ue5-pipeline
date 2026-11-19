@@ -17,7 +17,7 @@ DCC 资产预检
 
 项目的事实来源是确定性的规则和结构化报告。AI 只解释已有证据，不直接修改资产。
 
-此公开快照包含 Blender 插件与 UE5 Editor Utility Widget 的 Python 工作流。
+此公开快照包含 Blender 插件、UE5 Editor Utility Widget 的 Python 工作流，以及 UE 5.8 C++ 编辑器插件源码（`plugin/ArtPipelineTools/`）。
 两端 Python 验证器实现的确定性检查见[规则参考](docs/rule_reference.md)。
 
 ## 仓库结构
@@ -26,6 +26,7 @@ DCC 资产预检
 ai-dcc-ue5-pipeline/
 ├─ blender_addon/art_pipeline_toolkit/  # Blender 规则、操作入口和 UI 桥接
 ├─ ue5/                                 # UE5 Python、配置和 Editor Utility 占位说明
+├─ plugin/ArtPipelineTools/             # UE 5.8 C++ 编辑器插件：规则库、资源审查、导入检查、管线 Tab
 ├─ shared/                              # metadata/report 契约、Schema 和平台阈值
 ├─ ai_tools/                            # 报告解释和手册生成
 ├─ agent-operation-safety/               # Agent 工具层路径、命令、网络与审计护栏
@@ -101,6 +102,13 @@ python -B -m dcc_export_tool.tests.test_offline
 - 已在目标 Blender 中完成验证：预检、文档导出、只导出物体、FBX 导出和只读 `AI Explain`；
 - 已在目标 UE5 中完成验证：Editor Utility Widget 的发现、导入、报告显示、资产扫描和只读修复计划；
 - 已确认 report 读取与可选 DeepSeek 解释不会改写报告或资产。
+
+### UE 5.8 C++ 编辑器插件（`plugin/ArtPipelineTools/`）
+
+- 把整个目录复制到 `<工程>/Plugins/` 后编译编辑器目标，目标版本 UE 5.8.3。`Demo/validate_host.ps1 -EngineRoot <引擎> -Project <.uproject>` 可核对安装副本、编译或运行插件自动化测试。
+- 规则库与资源审查已由维护者在目标编辑器内人工验证。
+- 导入检查（导入前后钩子；违规的新导入资产经弹窗确认后可删除）与管线 Tab 已编译、自动化测试通过，尚未在编辑器内人工验收；受控导入只覆盖静态网格。
+- 插件从工程 `Plugins` 目录加载的证据仍需在目标工程里补录。
 
 ### 仍需针对具体资产验收
 

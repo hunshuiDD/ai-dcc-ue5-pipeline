@@ -1,0 +1,72 @@
+{
+  "schema": "art_pipeline.ue_rule.v1",
+  "rule_id": "Budget_Mobile_SkeletalMesh",
+  "display_name": "Mobile skeletal mesh budget",
+  "groups": [
+    "platform_mobile"
+  ],
+  "asset_class": "/Script/Engine.SkeletalMesh",
+  "include_paths": [],
+  "exclude_paths": [],
+  "name_patterns": [],
+  "policy": "Observe",
+  "tags": [
+    "budget",
+    "mobile"
+  ],
+  "enabled": true,
+  "active": true,
+  "severity": "error",
+  "composite": false,
+  "checks": [
+    {
+      "check_id": "material_slots",
+      "enabled": true,
+      "capability": "SkeletalMesh.MaterialSlots",
+      "target": null,
+      "compare": {
+        "op": "le",
+        "value": 4
+      },
+      "severity": "warning",
+      "fix_policy": "manual",
+      "message": ""
+    },
+    {
+      "check_id": "bones",
+      "enabled": true,
+      "capability": "SkeletalMesh.Bones",
+      "target": null,
+      "compare": {
+        "op": "le",
+        "value": 128
+      },
+      "severity": null,
+      "fix_policy": "manual",
+      "message": ""
+    },
+    {
+      "check_id": "morph_targets",
+      "enabled": true,
+      "capability": "SkeletalMesh.MorphTargets",
+      "target": null,
+      "compare": {
+        "op": "le",
+        "value": 32
+      },
+      "severity": "warning",
+      "fix_policy": "manual",
+      "message": ""
+    }
+  ],
+  "waivers": [],
+  "provenance": {
+    "source": "migrated",
+    "from": "plugin/ArtPipelineTools/Config/ue_rules.json",
+    "pointers": [
+      "/platforms/mobile/skeletal_mesh/max_material_slots",
+      "/platforms/mobile/skeletal_mesh/max_bones",
+      "/platforms/mobile/skeletal_mesh/max_morph_targets"
+    ]
+  }
+}
